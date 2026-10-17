@@ -12,12 +12,16 @@ export const dictionary = {
       projects: 'Projetos',
       contact: 'Contato',
       skipToContent: 'Pular para o conteúdo',
+      label: 'Principal',
+      openMenu: 'Abrir menu',
+      closeMenu: 'Fechar menu',
     },
     theme: { toLight: 'Ativar modo claro', toDark: 'Ativar modo escuro' },
     lang: { switchTo: 'Switch to English', label: 'Idioma' },
     hero: {
       scroll: 'Role para explorar',
       secondaryCta: 'Baixar currículo',
+      secondaryCtaPortuguese: 'Baixar currículo',
       term: 'período',
     },
     skills: {
@@ -125,12 +129,16 @@ export const dictionary = {
       projects: 'Projects',
       contact: 'Contact',
       skipToContent: 'Skip to content',
+      label: 'Main',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     theme: { toLight: 'Switch to light mode', toDark: 'Switch to dark mode' },
     lang: { switchTo: 'Mudar para português', label: 'Language' },
     hero: {
       scroll: 'Scroll to explore',
       secondaryCta: 'Download resume',
+      secondaryCtaPortuguese: 'Download resume (Portuguese)',
       term: 'semester',
     },
     skills: {

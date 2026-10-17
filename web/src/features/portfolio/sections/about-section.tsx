@@ -11,19 +11,19 @@ interface AboutSectionProps {
 
 const TRAITS = [
   {
-    pt: { title: 'Criatividade', body: 'Combinar elementos diferentes para chegar a uma solucao nova.' },
+    pt: { title: 'Criatividade', body: 'Combinar elementos diferentes para chegar a uma solução nova.' },
     en: { title: 'Creativity', body: 'Combining different elements to reach a new solution.' },
   },
   {
-    pt: { title: 'Execucao', body: 'Definir e executar acoes direcionadas a resultado.' },
+    pt: { title: 'Execução', body: 'Definir e executar ações direcionadas a resultado.' },
     en: { title: 'Execution', body: 'Defining and executing actions aimed at results.' },
   },
   {
-    pt: { title: 'Organizacao', body: 'Gerenciar recursos, tempo, acoes e resultados.' },
+    pt: { title: 'Organização', body: 'Gerenciar recursos, tempo, ações e resultados.' },
     en: { title: 'Organization', body: 'Managing resources, time, actions and outcomes.' },
   },
   {
-    pt: { title: 'Negociacao', body: 'Integrar pontos de vista e gerar solucoes conciliadoras.' },
+    pt: { title: 'Negociação', body: 'Integrar pontos de vista e gerar soluções conciliadoras.' },
     en: { title: 'Negotiation', body: 'Integrating viewpoints and building common ground.' },
   },
 ] as const;
@@ -81,12 +81,12 @@ export function AboutSection({ content }: AboutSectionProps) {
           const copy = trait[locale];
 
           return (
-            <ScrollReveal key={copy.title} delay={index * 0.05}>
-              <li>
+            <li key={trait.en.title}>
+              <ScrollReveal delay={index * 0.05}>
                 <h3 className="eyebrow !text-accent">{copy.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted text-pretty">{copy.body}</p>
-              </li>
-            </ScrollReveal>
+              </ScrollReveal>
+            </li>
           );
         })}
       </ul>

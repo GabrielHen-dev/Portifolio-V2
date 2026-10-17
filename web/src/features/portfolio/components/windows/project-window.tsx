@@ -71,7 +71,7 @@ export function ProjectWindow({
             alt=""
             loading="lazy"
             decoding="async"
-            className="mb-5 h-32 w-full object-cover"
+            className="mb-5 aspect-video w-full object-cover"
 
             draggable={false}
           />
@@ -128,7 +128,10 @@ export function ProjectWindow({
 
   if (!draggable) {
     return (
-      <article ref={elementRef} className="border border-rule bg-surface">
+      <article
+        ref={elementRef}
+        className="border border-rule bg-surface transition-colors focus-within:border-accent/60"
+      >
         {content}
       </article>
     );
@@ -143,12 +146,13 @@ export function ProjectWindow({
       dragMomentum
       dragTransition={{ bounceStiffness: 240, bounceDamping: 26 }}
       onPointerDown={onFocus}
+      onFocusCapture={onFocus}
       initial={{ opacity: 0, y: position.y + 12, x: position.x }}
       animate={{ opacity: 1, x: position.x, y: position.y }}
       transition={{ type: 'spring', stiffness: 220, damping: 26 }}
       whileDrag={{ boxShadow: 'var(--shadow-overlay)' }}
       style={{ zIndex }}
-      className="absolute w-[min(340px,86vw)] border border-rule bg-surface"
+      className="absolute w-[min(340px,86vw)] border border-rule bg-surface transition-colors focus-within:border-accent/60"
     >
       {content}
     </motion.article>
