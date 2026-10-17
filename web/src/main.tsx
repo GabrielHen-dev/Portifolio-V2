@@ -6,7 +6,7 @@ import { App } from './app/app';
 import './shared/styles/index.css';
 
 const container = document.getElementById('root');
-if (!container) throw new Error('Elemento #root nao encontrado no index.html.');
+if (!container) throw new Error('Elemento #root não encontrado no index.html.');
 
 createRoot(container).render(
   <StrictMode>

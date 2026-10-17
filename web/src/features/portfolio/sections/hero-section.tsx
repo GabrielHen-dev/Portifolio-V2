@@ -9,19 +9,24 @@ import { TelemetryTrace } from '../components/telemetry-trace';
 import { useI18n } from '@/shared/i18n/i18n-provider';
 import { cn } from '@/shared/lib/cn';
 
+const FALLBACK_RESUME_URL = '/curriculo-gabriel-oliveira.pdf';
+
 interface HeroSectionProps {
   content: SiteContent;
 }
 
 export function HeroSection({ content }: HeroSectionProps) {
-  const { t, pick } = useI18n();
+  const { t, locale, pick } = useI18n();
 
   const headline = pick(content['hero.headline']) || 'Gabriel Oliveira';
   const subheadline = pick(content['hero.subheadline']);
   const location = pick(content['contact.location']);
 
+  const resumeUrl = pick(content['hero.resume']) || FALLBACK_RESUME_URL;
+  const resumeOnlyInPortuguese = locale === 'en' && !content['hero.resume']?.en;
+
   return (
-    <section id="home" className="relative flex min-h-[92vh] items-center overflow-hidden bg-grid">
+    <section id="home" className="relative flex min-h-[92svh] items-center overflow-hidden bg-grid">
 
       <div
         aria-hidden="true"
@@ -72,12 +77,12 @@ export function HeroSection({ content }: HeroSectionProps) {
             </Magnetic>
 
             <a
-              href="/curriculo-gabriel-oliveira.pdf"
+              href={resumeUrl}
               download
               className="link-underline inline-flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink"
             >
               <Download className="size-4" aria-hidden="true" />
-              {t.hero.secondaryCta}
+              {resumeOnlyInPortuguese ? t.hero.secondaryCtaPortuguese : t.hero.secondaryCta}
             </a>
           </div>
         </motion.div>

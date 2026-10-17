@@ -108,6 +108,12 @@
   --color-accent-soft: color-mix(in oklab, var(--color-accent) 16%, var(--color-canvas));
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @utility glow-accent {
   box-shadow: 0 0 28px -6px color-mix(in oklab, var(--color-accent) 55%, transparent);
 }

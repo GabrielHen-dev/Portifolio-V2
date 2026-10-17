@@ -12,12 +12,12 @@ interface WindowManagerProps {
   skills: Skill[];
 }
 
-const CASCADE_STEP = { x: 46, y: 38 };
 const WINDOW_WIDTH = 340;
+const WINDOW_GAP = 16;
 const PADDING = 16;
 const MIN_HEIGHT = 560;
 
-const estimateHeight = (project: Project): number => (project.coverUrl ? 540 : 400);
+const estimateHeight = (project: Project): number => (project.coverUrl ? 580 : 400);
 
 interface Layout {
   positions: Record<string, { x: number; y: number }>;
@@ -63,24 +63,26 @@ export function WindowManager({ projects, skills }: WindowManagerProps) {
     setZOrder(projects.map((p) => p.id));
   }, [projects]);
 
+  const isContainerMeasured = containerWidth > 0;
+  const columnCount = Math.max(1, Math.floor((containerWidth + WINDOW_GAP) / (WINDOW_WIDTH + WINDOW_GAP)));
+
   const layout = useMemo<Layout>(() => {
-    const usable = containerWidth > 0 ? containerWidth : WINDOW_WIDTH;
-    const maxX = Math.max(0, usable - WINDOW_WIDTH);
+    const columnHeights = Array.from({ length: columnCount }, () => 0);
 
     const positions: Record<string, { x: number; y: number }> = {};
-    let contentHeight = 0;
 
-    projects.forEach((project, index) => {
+    for (const project of projects) {
       const height = heights[project.id] ?? estimateHeight(project);
-      const x = Math.min(index * CASCADE_STEP.x, maxX);
-      const y = index * CASCADE_STEP.y;
+      const column = columnHeights.indexOf(Math.min(...columnHeights));
 
-      positions[project.id] = { x, y };
-      contentHeight = Math.max(contentHeight, y + height);
-    });
+      positions[project.id] = { x: column * (WINDOW_WIDTH + WINDOW_GAP), y: columnHeights[column]! };
+      columnHeights[column]! += height + WINDOW_GAP;
+    }
+
+    const contentHeight = Math.max(0, Math.max(...columnHeights) - WINDOW_GAP);
 
     return { positions, contentHeight };
-  }, [projects, containerWidth, heights]);
+  }, [projects, columnCount, heights]);
 
   if (projects.length === 0) {
     return <p className="text-ink-muted">{t.projects.empty}</p>;
@@ -121,9 +123,9 @@ export function WindowManager({ projects, skills }: WindowManagerProps) {
         style={{ minHeight: Math.max(MIN_HEIGHT, layout.contentHeight + PADDING * 2) }}
         className="relative w-full border border-dashed border-rule/70 p-4"
       >
-        {projects.map((project) => (
+        {isContainerMeasured && projects.map((project) => (
           <ProjectWindow
-            key={`${project.id}-${layoutKey}`}
+            key={`${project.id}-${layoutKey}-${columnCount}`}
             project={project}
             skills={skills}
             constraintsRef={containerRef}

@@ -19,6 +19,7 @@ const GROUPS: Array<{
       { key: 'hero.headline', label: 'Título principal' },
       { key: 'hero.subheadline', label: 'Subtítulo', multiline: true },
       { key: 'hero.cta', label: 'Texto do botão' },
+      { key: 'hero.resume', label: 'Currículo (URL do PDF)' },
     ],
   },
   {

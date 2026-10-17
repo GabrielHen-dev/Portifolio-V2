@@ -12,7 +12,7 @@ interface ScrollRevealProps {
   direction?: 'up' | 'down' | 'left' | 'right';
 }
 
-const OFFSET = 24;
+const OFFSET = 12;
 
 const DIRECTIONS = {
   up: { y: OFFSET, x: 0 },
@@ -33,8 +33,8 @@ export function ScrollReveal({ children, className, delay = 0, direction = 'up' 
       className={className}
       initial={{ opacity: 0, ...DIRECTIONS[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.55, delay, ease: [0.25, 1, 0.5, 1] }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.45, delay, ease: [0.25, 1, 0.5, 1] }}
     >
       {children}
     </motion.div>
