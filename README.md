@@ -7,7 +7,7 @@ Site pessoal com painel administrativo privado. O conteúdo (tecnologias, projet
 
 | Camada | Tecnologias |
 |---|---|
-| Front | Vite 6, React 19, TypeScript, Tailwind CSS v4, Motion, Matter.js, React Three Fiber |
+| Front | Vite 6, React 19, TypeScript, Tailwind CSS v4, Motion, TanStack Query, React Router |
 | API | Node 22, Fastify 5, TypeScript, Drizzle ORM |
 | Banco | PostgreSQL 17 |
 | Infra | Docker multi-stage, nginx, docker compose |

@@ -20,6 +20,13 @@ interface Channel {
   icon: ComponentType<{ className?: string }>;
 }
 
+function displayUrl(url: string): string {
+  return url
+    .replace(/^https?:\/\/(www\.)?/, '')
+    .replace(/[?#].*$/, '')
+    .replace(/\/$/, '');
+}
+
 function whatsappHref(phone: string): string {
   const digits = phone.replace(/\D/g, '');
   const withCountry = digits.startsWith('55') ? digits : `55${digits}`;
@@ -53,14 +60,14 @@ export function ContactSection({ content }: ContactSectionProps) {
     github && {
       key: 'github',
       label: t.contact.github,
-      value: github.replace(/^https?:\/\//, ''),
+      value: displayUrl(github),
       href: github,
       icon: Github,
     },
     linkedin && {
       key: 'linkedin',
       label: t.contact.linkedin,
-      value: linkedin.replace(/^https?:\/\//, ''),
+      value: displayUrl(linkedin),
       href: linkedin,
       icon: Linkedin,
     },
@@ -74,14 +81,12 @@ export function ContactSection({ content }: ContactSectionProps) {
   ].filter(Boolean) as Channel[];
 
   return (
-    <Section id="contact" index={5} title={pick(content['contact.title']) || t.nav.contact}>
-      <ScrollReveal>
-        <p className="max-w-2xl text-lg leading-relaxed text-ink-muted text-pretty">
-          {pick(content['contact.body'])}
-        </p>
-      </ScrollReveal>
-
-      <div className="mt-12 grid gap-3 sm:grid-cols-2">
+    <Section
+      id="contact"
+      title={pick(content['contact.title']) || t.nav.contact}
+      subtitle={pick(content['contact.body'])}
+    >
+      <div className="grid gap-3 sm:grid-cols-2">
         {channels.map((channel, index) => {
           const Icon = channel.icon;
 
@@ -90,8 +95,8 @@ export function ContactSection({ content }: ContactSectionProps) {
               <div className="flex min-w-0 items-center gap-4">
                 <Icon className="size-4 shrink-0 text-accent" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="eyebrow">{channel.label}</p>
-                  <p className="mt-1 truncate text-sm">{channel.value}</p>
+                  <p className="text-sm text-ink-muted">{channel.label}</p>
+                  <p className="mt-0.5 text-sm [overflow-wrap:anywhere] sm:text-base">{channel.value}</p>
                 </div>
               </div>
 
@@ -107,7 +112,7 @@ export function ContactSection({ content }: ContactSectionProps) {
           const tileClasses = 'flex items-center justify-between gap-4 border border-rule bg-surface/40 p-5';
 
           return (
-            <ScrollReveal key={channel.key} delay={index * 0.05}>
+            <ScrollReveal key={channel.key} delay={index * 0.05} className="min-w-0">
               {channel.href ? (
                 <a
                   href={channel.href}

@@ -11,6 +11,7 @@ export const CONTENT_KEYS = [
   'hero.headline',
   'hero.subheadline',
   'hero.cta',
+  'hero.resume',
   'about.title',
   'about.body',
   'about.profile',

@@ -1,10 +1,9 @@
-// Hero: título em gradiente, metadados e traçado de telemetria.
+// Hero: nome, título, chamada e traçado de telemetria.
 
 import { motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import type { SiteContent } from '../types';
 import { Magnetic } from '../components/fx/magnetic';
-import { ScrambleText } from '../components/fx/scramble-text';
 import { TelemetryTrace } from '../components/telemetry-trace';
 import { useI18n } from '@/shared/i18n/i18n-provider';
 import { cn } from '@/shared/lib/cn';
@@ -18,7 +17,7 @@ interface HeroSectionProps {
 export function HeroSection({ content }: HeroSectionProps) {
   const { t, locale, pick } = useI18n();
 
-  const headline = pick(content['hero.headline']) || 'Gabriel Oliveira';
+  const headline = pick(content['hero.headline']) || t.hero.role;
   const subheadline = pick(content['hero.subheadline']);
   const location = pick(content['contact.location']);
 
@@ -49,21 +48,18 @@ export function HeroSection({ content }: HeroSectionProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
         >
-          <h1 className="text-gradient-accent max-w-[15ch] text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1.05] pb-1 text-balance">
-            <ScrambleText text={headline} />
+          <h1>
+            <span className="block text-xl font-medium tracking-tight text-accent md:text-2xl">Gabriel Henrique</span>
+            <span className="mt-3 block max-w-[15ch] text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1.05] text-balance">
+              {headline}
+            </span>
           </h1>
 
           {subheadline && (
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted text-pretty">{subheadline}</p>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {location && <span className="eyebrow">{location}</span>}
-            <span aria-hidden="true" className="h-3 w-px bg-rule" />
-            <span className="eyebrow">ADS · 4&ordm; {t.hero.term}</span>
-            <span aria-hidden="true" className="hidden h-3 w-px bg-rule sm:block" />
-            <span className="eyebrow hidden sm:inline">PT · EN</span>
-          </div>
+          {location && <p className="mt-4 text-sm text-ink-muted">{location}</p>}
 
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <Magnetic>

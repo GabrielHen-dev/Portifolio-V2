@@ -3,7 +3,6 @@
 import { motion } from 'motion/react';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import type { RefObject } from 'react';
 import type { Project, Skill } from '../../types';
 import { TechLogo } from '../tech-logo';
 import { useI18n } from '@/shared/i18n/i18n-provider';
@@ -12,9 +11,9 @@ import { cn } from '@/shared/lib/cn';
 interface ProjectWindowProps {
   project: Project;
   skills: Skill[];
-
-  constraintsRef: RefObject<HTMLDivElement | null>;
+  dragBounds?: { top: number; left: number; right: number; bottom: number };
   position: { x: number; y: number };
+  width?: number;
   zIndex: number;
   onFocus: () => void;
   draggable: boolean;
@@ -24,8 +23,9 @@ interface ProjectWindowProps {
 export function ProjectWindow({
   project,
   skills,
-  constraintsRef,
+  dragBounds,
   position,
+  width,
   zIndex,
   onFocus,
   draggable,
@@ -55,16 +55,16 @@ export function ProjectWindow({
     <>
       <div
         className={cn(
-          'flex items-center gap-3 border-b border-rule px-4 py-2.5',
+          'flex items-center gap-3 border-b border-rule px-6 py-3.5',
           draggable && 'cursor-grab active:cursor-grabbing',
         )}
       >
-        <span className="eyebrow truncate !text-accent">{project.slug}</span>
+        <h3 className="truncate text-lg font-medium tracking-tight">{pick(project.title)}</h3>
 
-        {project.featured && <span className="eyebrow ml-auto !text-gold">★ {t.projects.featured}</span>}
+        {project.featured && <span className="ml-auto shrink-0 text-sm text-gold">{t.projects.featured}</span>}
       </div>
 
-      <div className="p-5">
+      <div className="p-6">
         {project.coverUrl && (
           <img
             src={project.coverUrl}
@@ -77,21 +77,17 @@ export function ProjectWindow({
           />
         )}
 
-        <h3 className="text-lg font-medium tracking-tight">{pick(project.title)}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted text-pretty">{pick(project.description)}</p>
+        <p className="leading-relaxed text-ink-muted text-pretty">{pick(project.description)}</p>
 
         {projectSkills.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-1.5">
             {projectSkills.map((skill) => (
               <li
                 key={skill.id}
-                className="flex items-center gap-1.5 border border-rule bg-surface-raised/60 px-2 py-1"
+                className="flex items-center gap-1.5 border border-rule bg-surface-raised/60 px-2 py-1 text-xs text-ink-muted"
               >
-
                 <TechLogo skill={skill} className="!size-3.5" />
-                <span className="font-mono text-[0.625rem] uppercase tracking-wider text-ink-muted">
-                  {skill.name}
-                </span>
+                {skill.name}
               </li>
             ))}
           </ul>
@@ -141,18 +137,18 @@ export function ProjectWindow({
     <motion.article
       ref={elementRef}
       drag
-      dragConstraints={constraintsRef}
+      dragConstraints={dragBounds}
       dragElastic={0.12}
       dragMomentum
       dragTransition={{ bounceStiffness: 240, bounceDamping: 26 }}
       onPointerDown={onFocus}
       onFocusCapture={onFocus}
-      initial={{ opacity: 0, y: position.y + 12, x: position.x }}
-      animate={{ opacity: 1, x: position.x, y: position.y }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ type: 'spring', stiffness: 220, damping: 26 }}
       whileDrag={{ boxShadow: 'var(--shadow-overlay)' }}
-      style={{ zIndex }}
-      className="absolute w-[min(340px,86vw)] border border-rule bg-surface transition-colors focus-within:border-accent/60"
+      style={{ zIndex, width, left: position.x, top: position.y }}
+      className="absolute border border-rule bg-surface transition-colors focus-within:border-accent/60"
     >
       {content}
     </motion.article>
