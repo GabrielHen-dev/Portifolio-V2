@@ -22,7 +22,7 @@ export interface ProvisionAdminOutput {
   recoveryCodes: string[];
 }
 
-const RECOVERY_CODE_COUNT = 8;
+export const RECOVERY_CODE_COUNT = 8;
 
 export class ProvisionAdminUseCase {
   constructor(

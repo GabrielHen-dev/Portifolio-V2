@@ -15,7 +15,9 @@
     "seed": "node dist/infrastructure/database/seed.js",
     "seed:dev": "tsx src/infrastructure/database/seed.ts",
     "admin:create": "node dist/scripts/create-admin.js",
-    "admin:create:dev": "tsx src/scripts/create-admin.ts"
+    "admin:create:dev": "tsx src/scripts/create-admin.ts",
+    "admin:reset": "node dist/scripts/reset-admin.js",
+    "admin:reset:dev": "tsx src/scripts/reset-admin.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.2",

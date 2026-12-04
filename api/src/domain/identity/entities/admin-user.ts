@@ -75,9 +75,13 @@ export class AdminUser {
   }
 
   registerSuccessfulLogin(now: Date = new Date()): void {
+    this.unlock();
+    this.props.lastLoginAt = now;
+  }
+
+  unlock(): void {
     this.props.failedAttempts = 0;
     this.props.lockedUntil = null;
-    this.props.lastLoginAt = now;
   }
 
   acceptTotpCounter(counter: number): boolean {
