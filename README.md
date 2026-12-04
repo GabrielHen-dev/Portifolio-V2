@@ -140,6 +140,13 @@ docker compose exec db pg_dump -U portfolio portfolio > backup.sql
 docker compose exec api npm run admin:create
 ```
 
+Troca a senha e o 2FA de um administrador que já existe. Gera novos códigos de recuperação e encerra
+todas as sessões abertas:
+
+```bash
+docker compose exec api npm run admin:reset
+```
+
 ## Deploy no seu servidor
 
 O deploy roda no Dokploy. Em produção o `web` não publica porta: ele entra na rede externa

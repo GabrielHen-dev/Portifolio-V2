@@ -16,3 +16,4 @@ coverage/
 uploads/
 *.tsbuildinfo
 *.dump
+/backup*.sql

@@ -4,6 +4,7 @@ import { AuthenticateSessionUseCase } from './application/identity/use-cases/aut
 import { AuthenticateWithPasswordUseCase } from './application/identity/use-cases/authenticate-with-password.use-case.js';
 import { LogoutUseCase } from './application/identity/use-cases/logout.use-case.js';
 import { ProvisionAdminUseCase } from './application/identity/use-cases/provision-admin.use-case.js';
+import { ResetAdminAccessUseCase } from './application/identity/use-cases/reset-admin-access.use-case.js';
 import { VerifySecondFactorUseCase } from './application/identity/use-cases/verify-second-factor.use-case.js';
 import { MediaService } from './application/portfolio/services/media.service.js';
 import { PortfolioQueryService } from './application/portfolio/services/portfolio-query.service.js';
@@ -67,6 +68,14 @@ export function buildContainer() {
   const authenticateSession = new AuthenticateSessionUseCase(userRepository, sessionRepository, tokens);
   const logout = new LogoutUseCase(sessionRepository, tokens);
   const provisionAdmin = new ProvisionAdminUseCase(userRepository, recoveryCodeRepository, hasher, totp, tokens);
+  const resetAdminAccess = new ResetAdminAccessUseCase(
+    userRepository,
+    sessionRepository,
+    recoveryCodeRepository,
+    hasher,
+    totp,
+    tokens,
+  );
 
   const skillService = new SkillService(skillRepository, skillCategoryRepository);
   const skillCategoryService = new SkillCategoryService(skillCategoryRepository);
@@ -95,6 +104,7 @@ export function buildContainer() {
       authenticateSession,
       logout,
       provisionAdmin,
+      resetAdminAccess,
     },
     portfolio: {
       skills: skillService,
