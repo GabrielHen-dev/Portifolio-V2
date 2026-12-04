@@ -135,7 +135,7 @@ export function TimelinePanel() {
                   )}
                 </p>
                 <p className="truncate text-xs text-ink-muted">
-                  {entry.org} · {entry.endDate ? `${entry.startDate} ${t.experience.rangeTo} ${entry.endDate}` : `${t.experience.since} ${entry.startDate}`}
+                  {entry.org} · {entry.startDate} {t.experience.rangeTo} {entry.endDate ?? t.experience.present}
                 </p>
               </div>
 

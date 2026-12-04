@@ -1,4 +1,4 @@
-// Cabeçalho fixo: navegação numerada, progresso de leitura, tema e idioma.
+// Cabeçalho fixo: navegação, progresso de leitura, tema e idioma.
 
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
@@ -60,7 +60,6 @@ export function Header() {
   }, [menuOpen]);
 
   const sectionLabel = (id: (typeof NAV_SECTIONS)[number]): string => t.nav[id];
-  const sectionNumber = (index: number): string => String(index + 1).padStart(2, '0');
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -80,7 +79,7 @@ export function Header() {
             </a>
 
             <ul className="ml-auto hidden items-center gap-6 md:flex">
-              {NAV_SECTIONS.map((id, index) => {
+              {NAV_SECTIONS.map((id) => {
                 const isActive = active === id;
 
                 return (
@@ -89,13 +88,10 @@ export function Header() {
                       href={`#${id}`}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
-                        'group relative flex items-baseline gap-1.5 py-1 text-sm transition-colors',
+                        'relative block py-1 text-sm transition-colors',
                         isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
                       )}
                     >
-                      <span className="font-mono text-[0.6875rem] tabular text-ink-muted/70">
-                        {sectionNumber(index)}
-                      </span>
                       {sectionLabel(id)}
 
                       {isActive && (
@@ -163,7 +159,7 @@ export function Header() {
               transition={{ duration: reduced ? 0 : 0.2, ease: [0.25, 1, 0.5, 1] }}
               className="relative border-b border-rule bg-canvas px-5 pb-4 md:hidden"
             >
-              {NAV_SECTIONS.map((id, index) => {
+              {NAV_SECTIONS.map((id) => {
                 const isActive = active === id;
 
                 return (
@@ -177,7 +173,6 @@ export function Header() {
                         isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
                       )}
                     >
-                      <span className="font-mono text-xs tabular text-ink-muted/70">{sectionNumber(index)}</span>
                       {sectionLabel(id)}
                       {isActive && <span aria-hidden="true" className="ml-auto size-1.5 self-center rounded-full bg-accent" />}
                     </a>

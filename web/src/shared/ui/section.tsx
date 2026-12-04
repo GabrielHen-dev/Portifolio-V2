@@ -1,63 +1,28 @@
-// Casca de seção numerada com hairline e contador.
+// Casca de seção com título, hairline e subtítulo.
 
 import type { ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { ScrollReveal } from './scroll-reveal';
-import { CountUp } from './telemetry';
 
 interface SectionProps {
   id: string;
-
-  index?: number;
-  title?: string;
+  title: string;
   subtitle?: string;
-
-  meta?: string;
-
-  count?: number;
   children: ReactNode;
   className?: string;
-  full?: boolean;
 }
 
-export function Section({
-  id,
-  index,
-  title,
-  subtitle,
-  meta,
-  count,
-  children,
-  className,
-  full = false,
-}: SectionProps) {
+export function Section({ id, title, subtitle, children, className }: SectionProps) {
   return (
-    <section id={id} className={cn('scroll-mt-20 py-20 md:py-28', className)}>
-      <div className={cn('mx-auto px-5 md:px-8', full ? 'max-w-6xl' : 'max-w-4xl')}>
-        {title && (
-          <ScrollReveal className="mb-10 md:mb-14">
-            <div className="flex items-center gap-4">
-              {index !== undefined && (
-                <span className="eyebrow tabular shrink-0">{String(index).padStart(2, '0')}</span>
-              )}
+    <section id={id} className={cn('scroll-mt-16 py-16 md:py-24', className)}>
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <ScrollReveal className="mb-10 md:mb-12">
+          <h2 className="text-3xl font-semibold leading-tight text-balance md:text-4xl">{title}</h2>
 
-              <h2 className="eyebrow shrink-0 !text-ink">{title}</h2>
-
-              <span aria-hidden="true" className="h-px flex-1 bg-rule" />
-
-              {count !== undefined && (
-                <span className="eyebrow shrink-0">
-                  <CountUp value={count} />
-                </span>
-              )}
-              {meta && <span className="eyebrow tabular shrink-0">{meta}</span>}
-            </div>
-
-            {subtitle && (
-              <p className="mt-6 max-w-2xl text-2xl leading-snug text-pretty md:text-3xl">{subtitle}</p>
-            )}
-          </ScrollReveal>
-        )}
+          {subtitle && (
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-muted text-pretty">{subtitle}</p>
+          )}
+        </ScrollReveal>
 
         {children}
       </div>

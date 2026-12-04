@@ -1,6 +1,6 @@
 // Logos de tecnologia embarcadas (brands + pictogramas); sem logo, nada é renderizado.
 
-import { Database, SquareKanban, type LucideIcon } from 'lucide-react';
+import { Bot, ClipboardList, Database, FlaskConical, Sparkles, SquareKanban, type LucideIcon } from 'lucide-react';
 import {
   siAngular,
   siAnsible,
@@ -8,6 +8,7 @@ import {
   siBootstrap,
   siBun,
   siC,
+  siClaude,
   siCplusplus,
   siCss,
   siCypress,
@@ -27,6 +28,7 @@ import {
   siGitlab,
   siGo,
   siGooglecloud,
+  siGooglegemini,
   siGrafana,
   siGraphql,
   siHelm,
@@ -37,6 +39,7 @@ import {
   siJupyter,
   siKotlin,
   siKubernetes,
+  siLangchain,
   siLaravel,
   siLinux,
   siMariadb,
@@ -65,6 +68,7 @@ import {
   siSpring,
   siSpringboot,
   siSqlite,
+  siStrapi,
   siSupabase,
   siSvelte,
   siSwift,
@@ -136,6 +140,15 @@ const REGISTRY: Record<string, TechIcon> = {
 
   scrum: brand(siScrumalliance),
   kanban: pictogram(SquareKanban),
+  req: pictogram(ClipboardList),
+  test: pictogram(FlaskConical),
+
+  openai: pictogram(Sparkles),
+  claude: brand(siClaude),
+  gemini: brand(siGooglegemini),
+  langchain4j: brand(siLangchain),
+  agentesdeia: pictogram(Bot),
+  strapi: brand(siStrapi),
 
   oracle: pictogram(Database),
   oracledb: pictogram(Database),
