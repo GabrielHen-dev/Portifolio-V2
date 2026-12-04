@@ -1,4 +1,4 @@
-// Tecnologias em cartões, agrupadas pelas categorias da API.
+// Tecnologias em linhas por categoria da API.
 
 import type { Skill, SkillCategoryDto } from '../types';
 import { TechLogo } from '../components/tech-logo';
@@ -22,36 +22,28 @@ export function SkillsSection({ skills, categories }: SkillsSectionProps) {
     .filter((group) => group.items.length > 0);
 
   return (
-    <Section id="skills" index={2} title={t.skills.title} subtitle={t.skills.subtitle} full>
-      <div className="grid gap-12">
+    <Section id="skills" title={t.skills.title} subtitle={t.skills.subtitle}>
+      <ScrollReveal className="grid gap-8 md:gap-6">
         {groups.map(({ category, items }) => (
-          <section key={category.id} aria-labelledby={`skills-${category.id}`}>
-            <ScrollReveal>
-              <div className="mb-4 flex items-center gap-4">
-                <h3 id={`skills-${category.id}`} className="eyebrow shrink-0">
-                  {pick(category.name)}
-                </h3>
-                <span aria-hidden="true" className="h-px flex-1 bg-rule" />
-              </div>
-            </ScrollReveal>
+          <div key={category.id} className="grid gap-3 md:grid-cols-[200px_1fr] md:gap-8">
+            <h3 id={`skills-${category.id}`} className="text-base font-medium tracking-tight md:pt-2">
+              {pick(category.name)}
+            </h3>
 
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-              {items.map((skill, index) => (
-                <li key={skill.id}>
-                  <ScrollReveal delay={Math.min(index, 7) * 0.03}>
-                    <div className="tile-hover flex items-center gap-3 border border-rule bg-surface/40 px-4 py-3">
-                      <TechLogo skill={skill} />
-                      <span className="min-w-0 truncate text-sm" title={skill.name}>
-                        {skill.name}
-                      </span>
-                    </div>
-                  </ScrollReveal>
+            <ul aria-labelledby={`skills-${category.id}`} className="flex flex-wrap gap-2">
+              {items.map((skill) => (
+                <li
+                  key={skill.id}
+                  className="tile-hover flex items-center gap-2.5 border border-rule bg-surface/40 px-3.5 py-2 text-sm"
+                >
+                  <TechLogo skill={skill} className="!size-4" />
+                  {skill.name}
                 </li>
               ))}
             </ul>
-          </section>
+          </div>
         ))}
-      </div>
+      </ScrollReveal>
     </Section>
   );
 }
